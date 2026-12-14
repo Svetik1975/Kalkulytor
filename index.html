@@ -1,0 +1,120 @@
+
+
+
+
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Beauty Finance · Прибыль салона красоты</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7f6;color:#33262e;font:16px/1.45 Arial,sans-serif}main,nav{width:min(1150px,93%);margin:auto}header{background:white;border-bottom:1px solid #eadfe2}nav,.row,label,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}nav{height:74px}.brand{font:italic 26px Georgia;color:#802648;display:flex;align-items:center;gap:10px}button{background:white;color:#802648;font:15px Arial;border:1px solid #ddc7ce;padding:11px 16px;border-radius:30px;cursor:pointer}button:hover,button.active{background:#802648;color:white}h1,h2{font:normal  clamp(31px,4vw,46px)/1.1 Georgia;margin:32px 0 10px;letter-spacing:-.03em}h2{font-size:26px;margin:0 0 16px}p{margin:6px 0 18px;color:#71616b}.grid{display:grid;grid-template-columns:40% 1fr;gap:22px;align-items:start;margin:24px 0}section{background:white;border:1px solid #ebdfe2;padding:24px;border-radius:21px;margin-bottom:18px}label,.row{font-size:15px;margin:10px 0}input[type=number]{width:112px;border:1px solid #e5dade;border-radius:10px;background:#fcf9fa;color:#382730;text-align:right;font:500 16px Arial;padding:9px 6px}input:invalid{border-color:#b82040}input{accent-color:#922951}input[type=range]{width:100%;margin:3px 0 10px}h3{font-size:16px;color:#892a50;margin:19px 0 12px;border-top:1px solid #eee4e6;padding-top:16px}.hero{position:relative;overflow:hidden;background:linear-gradient(110deg,#661736,#963857);color:white;border:none;padding:26px 30px}.hero svg{position:absolute;right:-40px;top:-44px;opacity:.43}.hero strong{display:block;font:normal clamp(36px,4vw,55px) Georgia;margin:4px 0 17px}.hero div{position:relative}.hero span{display:inline-block;background:#ffffff20;padding:5px 12px;border-radius:20px;font-size:14px}.ring{width:153px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;flex:none}.ring div{background:white;border-radius:50%;width:73%;height:73%;display:grid;place-content:center;text-align:center;font-size:13px;color:#76626c}.ring b{color:#352730;font-size:17px}.legend{flex:1}.bar{gap:28px}.row b{white-space:nowrap}i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}.note{padding:15px;background:#f9eff2;border-radius:12px;color:#712449;font-size:15px;margin-top:16px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}.positive{color:#116b59}.negative{color:#aa2443}small,footer{font-size:14px;color:#786671}footer{margin-bottom:45px}summary{cursor:pointer;color:#802648} [hidden]{display:none!important}
+@media(max-width:970px){.bar{flex-direction:column}.legend{width:100%}}@media(max-width:760px){.grid{grid-template-columns:1fr;gap:0}section{padding:18px}.brand{font-size:21px}button{padding:10px 12px}.hero svg{opacity:.22}.row,label{font-size:14px}.hero{padding:23px}.grid>div:first-child{display:contents}.grid>div:last-child{display:contents}.hero{order:-1}.tabs button{font-size:14px}}
+.hint summary{list-style:none;cursor:pointer;color:inherit}.hint summary::-webkit-details-marker{display:none}.hint em{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;font:600 15px Arial;color:#802648;background:#f8e8ee;vertical-align:middle}.hint[open] em,.hint summary:hover em{background:#802648;color:white}.explain{padding:14px 16px;background:#fbf2f5;border-left:3px solid #b35b79;border-radius:8px;font-size:15px;line-height:1.55;overflow-wrap:anywhere}.explain div{margin-top:7px;color:#772244;font-variant-numeric:tabular-nums}
+</style>
+<header><nav><div class="brand"><svg width="35" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 36Q0 32 2 10Q23 13 20 36Q40 32 38 10Q17 13 20 36M12 15Q12 8 20 2Q28 8 28 15"/></svg>Beauty Finance</div><button id="reset">↺ Сбросить</button></nav></header>
+<main><h1>Калькулятор прибыли салона</h1><p>Введите данные за месяц и посмотрите, как загрузка, средний чек и расходы влияют на прибыль.</p>
+<div class="grid"><div><section><h2>Параметры салона</h2><small>В полях — пример. Замените цифры своими.</small><div id="fields"></div></section></div>
+<div><section class="hero"><svg viewBox="-145 -145 290 290" width="290" height="290" id="flower" fill="none" stroke="#ffc9bd" stroke-width=".85"></svg><div>Операционная прибыль за месяц<strong id="profit"></strong><small style="display:block;color:white;margin:-10px 0 14px">До уплаты налогов и процентов по кредитам</small><span id="margin"></span></div></section>
+<section><h2>Структура выручки</h2><div class="bar"><div class="ring" id="ring"><div>Выручка<b id="sales"></b></div></div><div class="legend" id="legend"></div></div><div id="metrics"></div></section>
+<section><div class="tabs"><button class="active" id="what">Что будет, если…</button><button id="aim">Моя финансовая цель</button></div>
+<div id="scenario"><small>Введите значения в поля или переместите ползунки.</small><div id="ranges"></div><div id="comparison"></div><button id="restore">Вернуть исходные значения</button></div>
+<div id="target" hidden><label>Желаемая прибыль до уплаты налогов и процентов по кредитам, ₽<input type="number" id="goal" required min="0" max="1000000000" value="350000"></label><div id="advice"></div></div></section></div></div>
+<footer><details><summary>Как устроен расчёт</summary><p>Число посещений равно числу мастеров, умноженному на рабочие дни, дневную вместимость и загрузку. Дробное значение означает средний прогноз. Выручка равна числу посещений, умноженному на средний чек.</p><p>Из выручки вычитаются выплаты мастерам с начислениями, материалы и постоянные расходы. Прибыль указана до налогов на бизнес и процентов по кредитам. Рентабельность — доля прибыли в выручке.</p><p>Для расчёта точки безубыточности делим постоянные расходы на долю выручки, остающуюся после переменных расходов. Минимальное число посещений округляем вверх. Запас прочности показывает допустимое снижение выручки. Сценарии предполагают одинаковую производительность мастеров и неизменность остальных условий.</p></details></footer></main>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2}),rub=n=>fmt(n)+' ₽',pct=n=>fmt(n)+'%'
+const tips=new Map()
+function row(k,v){
+ const tip=tips.get(k)
+ if(tip){
+ const [id,meaning,math]=tip
+ return '<details class="hint" id="'+id+'" '+($(id)?.open?'open':'')+'><summary class="row"><span>'+k+' <em aria-hidden="true">?</em></span><b>'+v+'</b></summary><div class="explain">'+meaning+'<div>'+math+'</div></div></details>'
+ }
+ return '<div class="row"><span>'+k+'</span><b>'+v+'</b></div>'
+}
+$('flower').innerHTML=Array.from({length:44},(_,i)=>'<ellipse rx="37" ry="72" cy="-50" transform="rotate('+i*360/44+') rotate(24 0 -50)"/>').join('')
+const names=['Количество мастеров','Рабочих дней на мастера','Клиентов в день на мастера при полной загрузке','Загрузка мастеров, %','Средний чек, ₽','Выплаты мастерам с начислениями, %','Материалы, %','Аренда, ₽','Администратор с начислениями, ₽','Реклама, ₽','Прочие расходы, ₽'],base=[5,20,5,80,2500,40,10,100000,60000,30000,40000],max=[1000,31,100,100,1000000,100,100,1e9,1e9,1e9,1e9]
+$('fields').innerHTML=names.map((n,i)=>(i===5?'<h3>Доля расходов в выручке</h3>':i===7?'<h3>Постоянные расходы за месяц</h3>':'')+'<label>'+n+'<input required type="number" id="f'+i+'" value="'+base[i]+'" min="'+(i<3||i===4?1:0)+'" max="'+max[i]+'" step="'+([3,5,6].includes(i)?0.01:1)+'"></label>').join('')
+const ids=[3,4,0,6]
+$('ranges').innerHTML=ids.map(i=>{
+ const percent=i===3||i===6
+ const limits=' min="'+(percent?0:1)+'" max="'+max[i]+'" step="'+(percent?0.01:1)+'"'
+ return '<label for="v'+i+'">'+names[i]+'<input id="v'+i+'" required type="number" inputmode="'+(percent?'decimal':'numeric')+'" value="'+base[i]+'"'+limits+'></label>'+
+ (i===4?'<small>Шаг ползунка — 50 ₽. Точную сумму введите в поле.</small>':'')+
+ '<input type="range" aria-label="'+names[i]+'" id="r'+i+'"'+limits+'>'
+}).join('')
+function model([m,d,c,l,t,w,a,...cost]){
+ const capacity=m*d*c,n=capacity*l/100,s=n*t,f=cost.reduce((x,y)=>x+y,0),k=(10000-Math.round(w*100)-Math.round(a*100))/10000,p=Math.round((s*k-f)*100)/100
+ return {capacity,n,s,f,k,p,t,w,a}
+}
+const ceil=x=>Math.ceil(x-1e-8)
+function draw(sync=false){
+const inputs=base.map((_,i)=>$('f'+i)),v=inputs.map(e=>+e.value),ok=inputs.every(e=>e.validity.valid)
+$('profit').textContent=ok?rub(model(v).p):'Проверьте поля'
+for(let id of ['margin','ring','legend','metrics','scenario','target'])$(id).hidden=!ok||(id==='target'&&$('what').className==='active')||(id==='scenario'&&$('aim').className==='active')
+if(!ok)return
+const {capacity,n,s,f,k,p,t,w,a}=model(v),be=k>0?f/k:null
+const unavailable='После переменных расходов не остаётся средств для покрытия постоянных затрат. При такой ставке обычный расчёт неприменим.'
+const minVisits=ceil(be/t)
+tips.set('Маржинальная прибыль',['mTip','Деньги, которые остаются после выплат мастерам и покупки материалов. Из них салон покрывает постоянные расходы.','Выручка − выплаты мастерам − материалы<br>'+rub(s)+' − '+rub(s*w/100)+' − '+rub(s*a/100)+' = '+rub(s*k)])
+tips.set('Точка безубыточности',['bTip','Месячная выручка, при которой салон покрывает все учтённые расходы и выходит в ноль.',be===null?unavailable:'С каждого рубля остаётся '+pct(k*100)+' выручки (100% − '+pct(w)+' − '+pct(a)+').<br>Постоянные расходы ÷ оставшаяся доля<br>'+rub(f)+' ÷ '+k.toLocaleString('ru-RU',{maximumFractionDigits:4})+' = '+rub(be)])
+tips.set('Минимальная загрузка',['lTip','Доля доступных мест в расписании, которую нужно заполнить, чтобы покрыть расходы.',be===null?unavailable:'Всего мест за месяц: '+v[0]+' × '+v[1]+' × '+v[2]+' = '+fmt(capacity)+'.<br>Делим выручку в точке безубыточности на средний чек и округляем вверх до целого посещения.<br>'+rub(be)+' ÷ '+rub(t)+' → '+fmt(minVisits)+'<br>'+fmt(minVisits)+' ÷ '+fmt(capacity)+' × 100% = '+pct(minVisits/capacity*100)+(minVisits>capacity?'<br>Даже полной загрузки не хватит.':'')])
+tips.set('Запас прочности',['sTip',be!==null&&s<be?'Значение ниже нуля показывает, сколько выручки не хватает до безубыточности в процентах от текущей выручки.':'На сколько процентов может снизиться выручка до появления убытка при прежних ставках расходов.',!s?'При нулевой выручке процент рассчитать нельзя.':be===null?unavailable:'(Выручка − точка безубыточности) ÷ выручка × 100%<br>('+rub(s)+' − '+rub(be)+') ÷ '+rub(s)+' × 100% = '+pct((s-be)/s*100)])
+$('margin').textContent=s?'Рентабельность '+pct(p/s*100):'Нет выручки'
+$('sales').textContent=rub(s);$('sales').style.fontSize=s>=1e7?'12px':'16px'
+const parts=[['Мастера',s*w/100,'#87294e'],['Материалы',s*a/100,'#da8297'],['Постоянные расходы',f,'#efc5ae'],[p<0?'Убыток':'Прибыль',p,'#388678']]
+let start=0
+$('ring').style.background=p<0||!s?'#eee6e9':'conic-gradient('+parts.map(([_,x,col])=>{let old=start;start+=x/s*100;return col+' '+old+'% '+start+'%'}).join(',')+')'
+$('legend').innerHTML=parts.map(([name,x,col])=>row('<i style="background:'+col+'"></i>'+name,rub(x))).join('')
+$('metrics').innerHTML='<h3>Показатели за месяц</h3>'+row('Посещения',fmt(n)+' из '+fmt(capacity))+row('Маржинальная прибыль',rub(s*k))+row('Точка безубыточности',be===null?'—':rub(be))+row('Минимум посещений',be===null?'—':fmt(ceil(be/t)))+row('Минимальная загрузка',be===null?'—':pct(ceil(be/t)/capacity*100))+row('Запас прочности',s&&be!==null?pct((s-be)/s*100):'—')+'<div class="note">'+(k<=0?'Переменные расходы поглощают всю выручку или превышают её. Проверьте ставки выплат и материалов.':p<0?be>capacity*t?'Даже при полной загрузке выручки не хватит для покрытия расходов. Проверьте чек и расходы.':'Чтобы покрыть расходы, нужно ещё '+fmt(ceil(be/t-n))+' посещений.':p===0?'Доходы равны расходам.':'При полной загрузке прибыль составит '+rub(capacity*t*k-f)+'.')+'</div>'
+let alt=v.slice()
+for(let i of ids){
+ let e=$('r'+i)
+ if(sync){
+  if(i===4||i===0)e.max=i===4?Math.min(1000000,Math.max(5000,Math.ceil(v[i]*2/50)*50)):Math.min(1000,Math.max(10,v[i]*2))
+  e.value=v[i]
+  $('v'+i).value=v[i]
+ }
+ alt[i]=+e.value
+ }
+const bad=ids.find(i=>!$('v'+i).validity.valid)
+if(bad!==undefined && !$('scenario').hidden){
+ $('comparison').textContent=bad===4?'Введите целую сумму от 1 до 1 000 000 ₽.':bad===0?'Количество мастеров — целое число от 1 до 1 000.':names[bad]+' — введите число от 0 до 100 с точностью до сотых.'
+ return
+}
+let next=model(alt),delta=next.p-p
+tips.set('Прибыль по сценарию',['pTip','Сколько останется за месяц при настройках ползунков. Ставка выплат мастерам и постоянные расходы взяты из параметров салона.',
+'Посещения: '+alt[0]+' × '+alt[1]+' × '+alt[2]+' × '+pct(alt[3])+' = '+fmt(next.n)+
+'<br>Выручка: '+fmt(next.n)+' × '+rub(next.t)+' = '+rub(next.s)+
+'<br>Выплаты мастерам ('+pct(w)+'): '+rub(next.s*w/100)+
+'<br>Материалы ('+pct(next.a)+'): '+rub(next.s*next.a/100)+
+'<br>Постоянные расходы: '+rub(f)+
+'<br><strong>'+rub(next.s)+' − '+rub(next.s*w/100)+' − '+rub(next.s*next.a/100)+' − '+rub(f)+' = '+rub(next.p)+'</strong>'])
+$('comparison').innerHTML=row('Текущая прибыль',rub(p))+row('Прибыль по сценарию',rub(next.p))+row('Изменение','<span class="'+(delta>=0?'positive':'negative')+'">'+(delta>0?'+':'')+rub(delta)+'</span>')+'<p>Обе суммы прибыли указаны до уплаты налогов и процентов по кредитам. Аренда и другие постоянные расходы остаются прежними.</p>'
+let goal=+$('goal').value,count=ceil((goal+f)/(k*t)),diff=goal-p
+$('advice').innerHTML=!$('goal').validity.valid?'Введите сумму от 0 до 1 млрд ₽.':diff<=0?'Вы уже достигли цели.':row('До цели',rub(diff))+'<p>Каждый вариант рассчитан отдельно.</p>'+(k>0?row('Посещений за месяц',fmt(count))+row('Требуемая загрузка',pct(ceil(count/capacity*10000)/100))+(count>capacity?'<p>Текущей вместимости не хватит. Рассмотрите изменение чека или расходов.</p>':row('Дополнительные посещения',fmt(ceil(count-n))))+row('Средний чек при текущей загрузке',n?rub(ceil((goal+f)/(k*n))):'Нет посещений'):'<p>Сначала снизьте долю переменных расходов до уровня ниже 100%.</p>')+row('Сократить постоянные расходы на',diff<=f?rub(diff):'Невозможно')
+}
+$('fields').oninput=()=>draw(true);$('goal').oninput=()=>draw()
+const slider=$('r4')
+$('ranges').oninput=({target})=>{
+ const i=Number(target.id.slice(1)),field=$('v'+i),range=$('r'+i)
+ if(target===field && field.validity.valid){
+  if(i===4)range.max=Math.min(max[i],Math.max(5000,Math.ceil(+$('f4').value*2/50)*50,Math.ceil(+field.value/50)*50))
+  if(i===0)range.max=Math.min(max[i],Math.max(10,2*Number($('f0').value),Number(field.value)))
+  range.value=field.value
+ }else if(target===range){
+  if(i===4)range.value=Math.max(1,Math.round(+range.value/50)*50)
+  field.value=range.value
+ }
+ draw()
+}
+slider.onkeydown=event=>{
+ const dir={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[event.key]
+ if(!dir)return
+ event.preventDefault()
+ slider.value=Math.max(1,Math.min(+slider.max,(dir>0?Math.floor(+slider.value/50)+1:Math.ceil(+slider.value/50)-1)*50))
+ slider.dispatchEvent(new Event('input',{bubbles:true}))
+}
+for(let id of ['what','aim'])$(id).onclick=()=>{for(let x of ['what','aim'])$(x).className=x===id?'active':'';draw()}
+$('restore').onclick=()=>draw(true);$('reset').onclick=()=>{document.querySelectorAll('input[type=number]').forEach(e=>e.value=e.defaultValue);$('what').click();draw(true)}
+draw(true)
+</script></html>
+
+
+
